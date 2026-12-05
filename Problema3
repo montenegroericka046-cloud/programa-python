@@ -1,0 +1,46 @@
+#Nombre: Ericka Yisela Montenegro Chiquito
+#Grupo: 213022_600
+#Programa: Ingenieria Electronica
+#Centro: Popayán
+
+# Problema 3: Inventario de artículos
+
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+def main():
+
+    # Matriz de inventario
+    articulos = [
+        ["A001", "Cuaderno", 10, 20],
+        ["A002", "Lapicero", 30, 20],
+        ["A003", "Borrador", 5, 15],
+        ["A004", "Carpetas", 8, 10],
+        ["A005", "Marcadores", 25, 25]
+    ]
+
+    # Mostrar la matriz
+    print("MATRIZ DE INVENTARIO")
+    print("CODIGO | ARTICULO | STOCK ACTUAL | STOCK MINIMO")
+
+    for item in articulos:
+        print(f"{item[0]} | {item[1]} | {item[2]} | {item[3]}")
+
+    print("\nRESULTADO DEL REABASTECIMIENTO")
+    print("--------------------------------")
+
+    # Calcular cantidad a solicitar
+    for item in articulos:
+        cantidad_pedir = calcular_pedido(item[2], item[3])
+
+        print(f"Articulo: {item[1]}")
+        print(f"Cantidad a solicitar: {cantidad_pedir}")
+        print("--------------------------------")
+
+
+if __name__ == "__main__":
+    main()
